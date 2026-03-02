@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Cursos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #fff;
+            background-color: #007bff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        a:hover {
+            background-color: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .acciones a {
+            background-color: #28a745;
+        }
+
+        .acciones a.editar {
+            background-color: #ffc107;
+        }
+
+        .acciones a.eliminar {
+            background-color: #dc3545;
+        }
+
+        .acciones a:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Lista de Cursos</h1>
+
+    <a href="{% url 'cursos:crear' %}">Nuevo Curso</a>
+
+    <table>
+        <tr>
+            <th>Titulo</th>
+            <th>Categoria</th>
+            <th>Acciones</th>
+        </tr>
+        <!-- Ejemplo de un curso -->
+        <tr>
+            <td>Maestría en Inteligencia Artificial</td>
+            <td>Posgrado</td>
+            <td class="acciones">
+                <a href="{% url 'cursos:detalle' curso.pk %}">Ver</a>
+                <a class="editar" href="{% url 'cursos:editar' curso.pk %}">Editar</a>
+                <a class="eliminar" href="{% url 'cursos:eliminar' curso.pk %}">Eliminar</a>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+
